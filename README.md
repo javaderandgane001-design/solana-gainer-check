@@ -6,6 +6,8 @@ An onchain research tool for Solana market writers and analysts. It asks whether
 
 **Live app:** [Open the public dashboard](https://solana-gainer-check.jwadayrndgany99.chatgpt.site). The hosted reviewer edition offers SOL/USDC and JUP/SOL without signing in.
 
+**Hackathon progress:** [View the project post on X](https://x.com/salar_bloch_/status/2130399264299692214).
+
 ## Quick start
 
 Requires Node.js 20.6+ and npm. No packages need to be installed.
