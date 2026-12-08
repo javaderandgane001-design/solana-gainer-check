@@ -1,0 +1,12 @@
+{
+  "name": "solana-gainer-check",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node test.cjs && node worker/test.mjs && node scripts/test/evidence.cjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/preview.mjs",
+    "start:live": "node --env-file=.env scripts/preview.mjs"
+  }
+}

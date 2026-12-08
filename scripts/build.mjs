@@ -1,0 +1,5 @@
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+const assets={};
+for(const [p,mime] of [["index.html","text/html"],["app.js","text/javascript"],["terminal.js","text/javascript"],["brief.js","text/javascript"],["exchange.js","text/javascript"],["evidence.js","text/javascript"],["style.css","text/css"]])assets["/"+p]=[await readFile("web/"+p,"utf8"),mime];
+await mkdir("dist/server",{recursive:true});
+await writeFile("dist/server/index.js",(await readFile("worker/market.mjs","utf8"))+"\nconst assets="+JSON.stringify(assets)+`;\nconst market=createMarket();const evidence=createEvidence();\nexport default {fetch(request,env){const path=new URL(request.url).pathname;if(path==="/api/coingecko")return market(request,env);if(path==="/api/pool-evidence")return evidence(request,env);if(request.method!=="GET"&&request.method!=="HEAD")return new Response(null,{status:405});const a=assets[path==="/"?"/index.html":path];return Array.isArray(a)?new Response(request.method==="HEAD"?null:a[0],{headers:{"content-type":a[1]+"; charset=utf-8","x-content-type-options":"nosniff","cache-control":"no-cache"}}):new Response("Not found",{status:404});}};\n`);
